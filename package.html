@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>الباقة القياسية (الموصى بها) — النسخة النهائية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#d9f0ff;
+      --bg2:#f7fbff;
+
+      --ink:#0b1220;
+      --muted:#5c6a7a;
+
+      --card:#ffffff;
+      --stroke:rgba(15, 23, 42, .10);
+      --shadow: 0 22px 55px rgba(15, 23, 42, .10);
+
+      --purple:#7b6bff;
+      --purple2:#5a4eff;
+      --pink:#ffb4c7;
+      --pink2:#ffe2ea;
+      --blue:#bfe9ff;
+      --blue2:#e8f7ff;
+      --mint:#bff2d6;
+      --mint2:#e9fff4;
+      --sand:#fff4d2;
+
+      --radius:28px;
+      --radius2:34px;
+
+      --max:980px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1100px 700px at 50% -10%, rgba(123,107,255,.26), transparent 55%),
+        radial-gradient(900px 600px at 10% 20%, rgba(255,180,199,.28), transparent 55%),
+        radial-gradient(900px 600px at 90% 30%, rgba(191,233,255,.35), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    .wrap{padding:26px 16px 70px}
+    .container{max-width:var(--max); margin:0 auto}
+
+    .sheet{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      padding:26px 22px 22px;
+      background: linear-gradient(135deg, rgba(123,107,255,.92), rgba(90,78,255,.78));
+      color:#fff;
+      border-bottom-left-radius: var(--radius2);
+      border-bottom-right-radius: var(--radius2);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -60% -20%;
+      height:260px;
+      background: radial-gradient(closest-side, rgba(255,255,255,.26), transparent 70%);
+      transform: rotate(6deg);
+      pointer-events:none;
+    }
+
+    .heroTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      position:relative;
+      z-index:2;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.28);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .badge b{font-weight:700}
+
+    h1{
+      margin:10px 0 8px;
+      font-size:30px;
+      letter-spacing:-.2px;
+      line-height:1.2;
+      position:relative;
+      z-index:2;
+    }
+    .sub{
+      margin:0;
+      color:rgba(255,255,255,.86);
+      line-height:1.9;
+      font-size:14px;
+      max-width: 70ch;
+      position:relative;
+      z-index:2;
+    }
+
+    .priceBox{
+      flex:0 0 auto;
+      min-width:220px;
+      padding:12px 12px 10px;
+      border-radius:18px;
+      background: rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.26);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align:left;
+      position:relative;
+      z-index:2;
+    }
+    .priceBox small{
+      display:block;
+      color:rgba(255,255,255,.82);
+      font-size:12px;
+      margin-bottom:4px;
+    }
+    .priceBox strong{
+      font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+
+    /* clean hero divider (بديل عن الكتاب) */
+    .heroDivider{
+      margin-top:16px;
+      height:14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+        rgba(255,255,255,.22),
+        rgba(255,255,255,.55),
+        rgba(255,255,255,.22)
+      );
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow: 0 14px 30px rgba(15,23,42,.18);
+      position:relative;
+      z-index:2;
+      width:min(560px, 92%);
+    }
+
+    /* CONTENT */
+    .content{padding:18px 18px 22px}
+
+    .update{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      padding:14px 14px;
+      margin-top:14px;
+      border-radius: 20px;
+      border:1px solid rgba(255,180,199,.55);
+      background: linear-gradient(180deg, var(--pink2), rgba(255,255,255,.70));
+    }
+    .update .icon{
+      width:44px;height:44px;
+      border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(180deg, rgba(255,180,199,.95), rgba(255,255,255,.65));
+      border:1px solid rgba(15,23,42,.10);
+      font-size:22px;
+      flex:0 0 auto;
+    }
+    .update p{
+      margin:0;
+      line-height:1.85;
+      color:#3a2630;
+      font-size:14px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .panel{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding:14px 14px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72));
+      box-shadow: 0 14px 32px rgba(15,23,42,.06);
+    }
+
+    .panelHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .panelHeader h2{
+      margin:0;
+      font-size:16px;
+      font-weight:700;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.74);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .panel--pink{background: linear-gradient(180deg, var(--pink2), rgba(255,255,255,.78))}
+    .panel--blue{background: linear-gradient(180deg, var(--blue2), rgba(255,255,255,.78))}
+    .panel--mint{background: linear-gradient(180deg, var(--mint2), rgba(255,255,255,.78))}
+    .panel--sand{background: linear-gradient(180deg, var(--sand), rgba(255,255,255,.78))}
+
+    h3{
+      margin:12px 0 6px;
+      font-size:13px;
+      color:#223049;
+    }
+
+    ul{
+      margin:0;
+      padding:0 18px 0 0;
+      line-height:1.9;
+      font-size:14px;
+      color:var(--ink);
+    }
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+
+    .totalsRow{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+    .totalCard{
+      border:1px solid var(--stroke);
+      border-radius: 22px;
+      padding:12px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .totalCard strong{
+      font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;
+      font-size:14px;
+    }
+    .totalCard span{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .footerNote{
+      margin-top:14px;
+      border:1px solid var(--stroke);
+      border-radius: 22px;
+      padding:12px 12px;
+      background: rgba(255,255,255,.70);
+      color:var(--muted);
+      line-height:1.9;
+      font-size:13px;
+    }
+
+    @media (min-width: 860px){
+      .grid{grid-template-columns: 1fr 1fr}
+      .split{grid-template-columns: 1fr 1fr}
+      .totalsRow{grid-template-columns: 1fr 1fr}
+      h1{font-size:32px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="container">
+      <main class="sheet" role="main">
+
+        <header class="hero">
+          <div class="heroTop">
+            <div>
+              <div class="badge">الباقة الثانية: <b>قياسية (الموصى بها)</b></div>
+              <h1>النسخة النهائية (مُحدّثة بناءً على طلبكم)</h1>
+              <p class="sub">
+                الهدف: حضور رقمي قوي + أرشفة يومية للفعاليات طوال المعرض + مادة ختامية قوية للاستخدام الإعلامي والنسخة القادمة.
+              </p>
+              <div class="heroDivider" aria-hidden="true"></div>
+            </div>
+
+            <aside class="priceBox" aria-label="السعر">
+              <small>السعر</small>
+              <strong>20,000 دينار ليبي</strong>
+              <small style="margin-top:6px">حالة الباقة: معتمدة</small>
+            </aside>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="update">
+            <div class="icon">📌</div>
+            <p>
+              تم تحديث هذه الباقة بناءً على طلبكم بإضافة توثيق <b>4 فعاليات يوميًا</b> طوال فترة المعرض (7 أيام)
+              لإخراج مادة أرشيفية متكاملة.
+            </p>
+          </div>
+
+          <div class="grid">
+            <!-- 1 -->
+            <article class="panel panel--sand">
+              <div class="panelHeader">
+                <h2>1) الهوية البصرية (ضمن الباقة)</h2>
+                <span class="pill">أساس التشغيل</span>
+              </div>
+              <ul>
+                <li>تطوير هوية بصرية متكاملة للمعرض (قوالب منشورات + ستوري + عناوين موحّدة).</li>
+                <li>توحيد شكل العناوين داخل الفيديوهات لضمان أرشفة مرتّبة (اسم الفعالية/الضيف/اليوم).</li>
+              </ul>
+            </article>
+
+            <!-- 2 -->
+            <article class="panel panel--pink">
+              <div class="panelHeader">
+                <h2>2) قبل المعرض (Pre-Event)</h2>
+                <span class="pill">تهيئة وتشويق</span>
+              </div>
+
+              <h3>فيديو</h3>
+              <ul>
+                <li><b>4</b> فيديوهات قصيرة</li>
+                <li>فيديو تيزر رئيسي <b>(1)</b></li>
+                <li class="muted">الإجمالي قبل المعرض: <b>5</b> فيديوهات</li>
+              </ul>
+
+              <h3>منشورات</h3>
+              <ul>
+                <li><b>14</b> منشور قبلي</li>
+              </ul>
+            </article>
+
+            <!-- 3 -->
+            <article class="panel panel--blue" style="grid-column: 1 / -1;">
+              <div class="panelHeader">
+                <h2>3) أثناء المعرض (During Event) — 7 أيام</h2>
+                <span class="pill">تشغيل يومي</span>
+              </div>
+
+              <div class="split">
+                <div>
+                  <h3>توثيق وأرشفة الفعاليات (وفق التحديث المطلوب)</h3>
+                  <ul>
+                    <li>توثيق <b>4</b> فعاليات يوميًا × <b>7</b> أيام = <b>28</b> فعالية</li>
+                    <li>التسليم: ملف مستقل لكل فعالية باسم واضح ومنظّم.</li>
+                    <li>معالجة أرشيفية خفيفة: قص بداية/نهاية + تحسين صوت بسيط + عنوان ثابت.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3>محتوى سوشيال</h3>
+                  <ul>
+                    <li><b>2</b> Reels يوميًا × <b>7</b> أيام = <b>14</b> ريلز</li>
+                    <li>منشورات أثناء المعرض: <b>10</b> منشورات</li>
+                    <li>تغطية صور موسعة طوال أيام المعرض.</li>
+                    <li>ستوري وتحديثات يومية ضمن خطة النشر.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="panel panel--mint">
+              <div class="panelHeader">
+                <h2>4) بعد المعرض (Post-Event)</h2>
+                <span class="pill">ختام وتسليم</span>
+              </div>
+
+              <h3>فيديو</h3>
+              <ul>
+                <li>Aftermovie ختامي: <b>4 دقائق</b></li>
+                <li><b>3</b> Reels “Best Moments”</li>
+              </ul>
+
+              <h3>منشورات</h3>
+              <ul>
+                <li><b>6</b> منشورات بعدية</li>
+                <li>تقرير مختصر + تسليم الأرشيف كاملًا على Drive بشكل منظّم.</li>
+              </ul>
+            </article>
+
+            <!-- Totals -->
+            <article class="panel">
+              <div class="panelHeader">
+                <h2>إجمالي المنشورات (Feed Posts)</h2>
+                <span class="pill">ملخص</span>
+              </div>
+              <ul>
+                <li>قبل: <b>14</b></li>
+                <li>أثناء: <b>10</b></li>
+                <li>بعد: <b>6</b></li>
+                <li><b>الإجمالي: 30 منشور</b></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="totalsRow">
+            <div class="totalCard">
+              <strong>ملخص الفيديو</strong>
+              <span>قبل: 5 — أثناء: 14 ريلز — بعد: Aftermovie + 3 ريلز</span>
+            </div>
+            <div class="totalCard">
+              <strong>ملخص الأرشفة</strong>
+              <span>28 فعالية — ملف مستقل لكل فعالية</span>
+            </div>
+          </div>
+
+          <div class="footerNote">
+            <b>ملاحظة حدود واضحة (لضمان الجودة والتوازن):</b><br>
+            أرشفة الفعاليات هدفها “مادة أرشيفية نظيفة” وليست إنتاج تلفزيوني متعدد كاميرات.
+            أي إضافات مثل (متعدد كاميرات، مونتاج كامل لكل محاضرة، ترجمة، جرافيكس ثقيل، بث مباشر)
+            تُحسب كـ <b>إضافة منفصلة</b>.
+          </div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
